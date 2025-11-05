@@ -22,12 +22,12 @@ namespace Game.Utils.Pool
             var newElement = _factory.Create();
 
             if(addToFree)
-                _freeElements.Enqueue(newElement);
+                Return(newElement);
 
             return newElement;
         }
 
-        private T Get()
+        public T Get()
         {
             var element = _freeElements.Count == 0 ? 
                 CreateNew(false) : 
@@ -37,7 +37,7 @@ namespace Game.Utils.Pool
             return element;
         }
 
-        private void Return(T element)
+        public void Return(T element)
         {
             element.OnPoolRelease();
             _freeElements.Enqueue(element);
