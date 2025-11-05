@@ -6,6 +6,8 @@ namespace Game.Utils.Pool
 {
     public class ObjectsPool<T> where T : IPoolElement
     {
+        public int FreeCount => _freeElements.Count;
+
         private Queue<T> _freeElements = new Queue<T>();
         private IFactory<T> _factory;
 
@@ -17,7 +19,7 @@ namespace Game.Utils.Pool
                 CreateNew(true);
         }
 
-        private T CreateNew(bool addToFree)
+        public T CreateNew(bool addToFree)
         {
             var newElement = _factory.Create();
 

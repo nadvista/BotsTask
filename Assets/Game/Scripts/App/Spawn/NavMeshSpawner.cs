@@ -5,7 +5,7 @@ using UnityEngine.AI;
 
 namespace Game.App.Spawn
 {
-    public class NavMeshSpawner<T> : Spawner<T> where T : UnityEngine.Object
+    public class NavMeshSpawner<T> : UnityObjectSpawner<T> where T : UnityEngine.Object
     {
         [SerializeField]
         private NavMeshSurface spawnSurface;
@@ -15,7 +15,7 @@ namespace Game.App.Spawn
 
         const int maxRandomAttempts = 10;
 
-        protected override Vector3 CalculateSpawnPoint()
+        protected Vector3 CalculateSpawnPoint()
         {
             var bounds = spawnSurface.navMeshData.sourceBounds;
             var size = bounds.size.magnitude / 2f;
@@ -38,9 +38,14 @@ namespace Game.App.Spawn
             return Vector3.zero;
         }
 
-        protected override Quaternion CalculateSpawnRotation()
+        protected Quaternion CalculateSpawnRotation()
         {
             return Quaternion.identity;
+        }
+
+        protected override T CreateInstance()
+        {
+            return Instantiate(base.spawnObject, CalculateSpawnPoint(), CalculateSpawnRotation());
         }
     }
 }
