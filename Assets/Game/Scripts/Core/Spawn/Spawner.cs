@@ -5,7 +5,7 @@ using Zenject;
 
 namespace Game.Core.Spawn
 {
-    public abstract class Spawner<T> : MonoBehaviour, IFactory<T> where T : MonoBehaviour
+    public abstract class Spawner<T> : MonoBehaviour, IFactory<T> where T : UnityEngine.Object
     {
         [SerializeField]
         private T spawnObject;
