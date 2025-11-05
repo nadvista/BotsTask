@@ -452,12 +452,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 658303319}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 264badccc5e5d1647a0cdb4c117fbc77, type: 3}
+  m_Script: {fileID: 11500000, guid: 850f2afb792aa64409819c991b274285, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  spawnObject: {fileID: 4194313586201094545, guid: b0d3e010d5a165347bdbee97a3badb28, type: 3}
-  spawnSurface: {fileID: 2106586585}
-  safePoint: {fileID: 658303320}
+  spawnObject: {fileID: 0}
+  spawnSurface: {fileID: 0}
+  safePoint: {fileID: 0}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0

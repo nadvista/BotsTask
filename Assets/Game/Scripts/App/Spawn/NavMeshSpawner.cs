@@ -5,7 +5,7 @@ using UnityEngine.AI;
 
 namespace Game.App.Spawn
 {
-    public class NavMeshSpawner : Spawner<GameObject>
+    public class NavMeshSpawner<T> : Spawner<T> where T : UnityEngine.Object
     {
         [SerializeField]
         private NavMeshSurface spawnSurface;
