@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using Game.Core.Agents;
+using System.Collections.Generic;
 
 namespace Game.Core.Fraction
 {

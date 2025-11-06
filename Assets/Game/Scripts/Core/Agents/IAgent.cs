@@ -1,6 +1,7 @@
-﻿using System.Collections;
+﻿using Game.Core.Fraction;
+using System.Collections;
 
-namespace Game.Core.Fraction
+namespace Game.Core.Agents
 {
     public interface IAgent
     {

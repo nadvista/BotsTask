@@ -427,7 +427,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &658303320
 Transform:
   m_ObjectHideFlags: 0
@@ -455,9 +455,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 850f2afb792aa64409819c991b274285, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  spawnObject: {fileID: 0}
-  spawnSurface: {fileID: 0}
-  safePoint: {fileID: 0}
+  spawnObject: {fileID: -1713144097060278914, guid: b0d3e010d5a165347bdbee97a3badb28, type: 3}
+  spawnSurface: {fileID: 2106586585}
+  safePoint: {fileID: 658303320}
+  <TotalAgentsCount>k__BackingField: 7
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
