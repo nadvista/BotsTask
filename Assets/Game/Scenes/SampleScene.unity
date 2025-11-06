@@ -2217,7 +2217,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e581d47070ef4346a632a7fa040b847, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <Fraction>k__BackingField: 1
+  <FractionType>k__BackingField: 1
+  fractionBase: {fileID: 8458415074438071662}
   fractionMaterial: {fileID: 2100000, guid: 1816d43bf9543304a8fc4ca47c7756bf, type: 2}
 --- !u!1 &909283389
 GameObject:
@@ -3663,7 +3664,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e581d47070ef4346a632a7fa040b847, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <Fraction>k__BackingField: 0
+  <FractionType>k__BackingField: 0
+  fractionBase: {fileID: 5257594524091673377}
   fractionMaterial: {fileID: 2100000, guid: a78aafd41c27d364ea2cb461b545bc61, type: 2}
 --- !u!1 &1757189004
 GameObject:
@@ -4782,8 +4784,8 @@ MonoBehaviour:
   spawnObject: {fileID: 6167963494050752632, guid: f674b4f336ad799419a204753f670c59, type: 3}
   spawnSurface: {fileID: 2106586585}
   safePoint: {fileID: 2020579382}
-  <CurrentIntervalSeconds>k__BackingField: 5
-  maxElements: 5
+  <CurrentIntervalSeconds>k__BackingField: 0.3
+  maxElements: 10
 --- !u!1 &2064209160
 GameObject:
   m_ObjectHideFlags: 0
@@ -5127,7 +5129,7 @@ MonoBehaviour:
   m_Center: {x: 0, y: 2, z: 0}
   m_LayerMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 55
   m_UseGeometry: 0
   m_DefaultArea: 0
   m_GenerateLinks: 0
@@ -5188,10 +5190,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: BaseRed
       objectReference: {fileID: 0}
-    - target: {fileID: 6353843990692861279, guid: 207f635e0cbf5274b9b04352edeb7afa, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
-      objectReference: {fileID: 0}
     - target: {fileID: 8801972932441613047, guid: 207f635e0cbf5274b9b04352edeb7afa, type: 3}
       propertyPath: m_LocalPosition.x
       value: -10
@@ -5232,10 +5230,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8884738325410367796, guid: 207f635e0cbf5274b9b04352edeb7afa, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5246,6 +5240,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8801972932441613047, guid: 207f635e0cbf5274b9b04352edeb7afa, type: 3}
   m_PrefabInstance: {fileID: 5257594524091673375}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5257594524091673377 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7168460651895945065, guid: 207f635e0cbf5274b9b04352edeb7afa, type: 3}
+  m_PrefabInstance: {fileID: 5257594524091673375}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2c1cfbf0b1b11d4699f069335728250, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &8458415074438071660
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5257,6 +5262,10 @@ PrefabInstance:
     - target: {fileID: 1036568175423109374, guid: eca14ecd334bc8a48912cf4bb53b55c8, type: 3}
       propertyPath: m_Name
       value: BaseBlue
+      objectReference: {fileID: 0}
+    - target: {fileID: 1036568175423109374, guid: eca14ecd334bc8a48912cf4bb53b55c8, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 1036568175423109374, guid: eca14ecd334bc8a48912cf4bb53b55c8, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -5303,10 +5312,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3243484940998567061, guid: eca14ecd334bc8a48912cf4bb53b55c8, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3243484940998567061, guid: eca14ecd334bc8a48912cf4bb53b55c8, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 3833898961491548872, guid: eca14ecd334bc8a48912cf4bb53b55c8, type: 3}
+      propertyPath: fractionType
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 8901740638959459709, guid: eca14ecd334bc8a48912cf4bb53b55c8, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -5316,6 +5334,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3200125904901050198, guid: eca14ecd334bc8a48912cf4bb53b55c8, type: 3}
   m_PrefabInstance: {fileID: 8458415074438071660}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8458415074438071662 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3833898961491548872, guid: eca14ecd334bc8a48912cf4bb53b55c8, type: 3}
+  m_PrefabInstance: {fileID: 8458415074438071660}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2c1cfbf0b1b11d4699f069335728250, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

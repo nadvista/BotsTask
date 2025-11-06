@@ -24,7 +24,7 @@ namespace Game.App.Fraction
 
         private void OnDeactivateAgent(IAgent agent)
         {
-            switch(agent.Fraction)
+            switch(agent.Fraction.FractionType)
             {
                 case FractionType.Red:
                     _redController.RemoveAgent(agent);

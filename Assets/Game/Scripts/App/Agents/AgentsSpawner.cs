@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
 using UnityEngine.AI;
+using Zenject;
 
 namespace Game.App.Agents
 {
@@ -25,7 +26,16 @@ namespace Game.App.Agents
 
         private ObjectsPool<Agent> _pool;
         private Queue<Agent> _activeAgents = new Queue<Agent>();
+
+        private DiContainer _diContainer;
+
         private CancellationTokenSource _ctSource;
+
+        [Inject]
+        private void Construct(DiContainer container)
+        {
+            _diContainer = container;
+        }
 
         private void Awake()
         {
@@ -45,8 +55,7 @@ namespace Game.App.Agents
 
         protected override Agent CreateInstance()
         {
-            var agent = Instantiate(base.spawnObject);
-            return agent;
+            return _diContainer.InstantiatePrefabForComponent<Agent>(spawnObject);
         }
 
         private void UpdateAgents()

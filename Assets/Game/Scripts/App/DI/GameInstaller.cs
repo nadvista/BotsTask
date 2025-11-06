@@ -31,7 +31,8 @@ namespace Game.App.DI
         {
             Container.Bind<IAgentsAmountController>().To<AgentsSpawner>().FromInstance(agentsSpawner).AsSingle();
             Container.Bind<IAgentVelocityController>().To<AgentsVelocityController>().FromInstance(agentsVelocityController).AsSingle();
-            Container.Bind<IResourcesSpawnerInvervalController>().To<ResourcesSpawner>().FromInstance(resourcesSpawner).AsSingle();
+
+            Container.BindInterfacesAndSelfTo<ResourcesSpawner>().FromInstance(resourcesSpawner).AsSingle();
 
             Container.Bind<IResourcesBase>().WithId(FractionType.Red).To<ResourceBase>().FromNew().AsCached();
             Container.Bind<IResourcesBase>().WithId(FractionType.Blue).To<ResourceBase>().FromNew().AsCached();

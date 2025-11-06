@@ -11,8 +11,8 @@ namespace Game.App.Resources
 {
     public class ResourcesSpawner : NavMeshSpawner<Resource>, IGlobalResourcesManager, IResourcesSpawnerInvervalController
     {
-        public IEnumerable<Vector3> Positions => _notCollectedPositions;
-        public int StorageLoad => _notCollected.Count;
+        public IEnumerable<IResource> Resources => _notCollected;
+        public int ResourceCount => _notCollected.Count;
 
         [field: SerializeField]
         public float CurrentIntervalSeconds { get; private set; } = 5f;
@@ -20,18 +20,17 @@ namespace Game.App.Resources
         [SerializeField]
         private uint maxElements = 10;
 
-        public event Action OnUpdate;
-
         private ObjectsPool<Resource> _pool;
 
         private List<Resource> _notCollected;
-        private List<Vector3> _notCollectedPositions;
+
+        public event Action<IResource> OnResourceEnabled;
+        public event Action<IResource> OnResourceDisabled;
 
         private void Awake()
         {
             _pool = new ObjectsPool<Resource>(this, 0);
             _notCollected = new List<Resource>();
-            _notCollectedPositions = new List<Vector3>();
         }
 
         private void Start()
@@ -57,7 +56,7 @@ namespace Game.App.Resources
                     oldInterval = CurrentIntervalSeconds;
                     wait = new WaitForSeconds(CurrentIntervalSeconds);
                 }
-                if (StorageLoad < maxElements)
+                if (ResourceCount < maxElements)
                 {
                     var resource = _pool.Get();
                     var position = CalculateSpawnPoint();
@@ -67,10 +66,9 @@ namespace Game.App.Resources
                     resource.transform.rotation = rotation;
 
                     _notCollected.Add(resource);
-                    _notCollectedPositions.Add(position);
-                    OnUpdate?.Invoke();
 
                     resource.OnCollect += OnResourceCollected;
+                    OnResourceEnabled?.Invoke(resource);
                 }
                 yield return wait;
             }
@@ -81,20 +79,14 @@ namespace Game.App.Resources
             resource.OnCollect -= OnResourceCollected;
 
             _notCollected.Remove(resource);
-            _notCollectedPositions.Remove(resource.transform.position);
-            OnUpdate?.Invoke();
 
+            OnResourceDisabled?.Invoke(resource);
             _pool.Return(resource);
         }
 
         protected override Resource CreateInstance()
         {
             return Instantiate(base.spawnObject);
-        }
-
-        public Vector3 GetFreeResourcePosition()
-        {
-            throw new NotImplementedException();
         }
 
         public void ChangeIntervalSeconds(float intervalSeconds)

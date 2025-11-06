@@ -5,9 +5,9 @@ namespace Game.Core.Agents
 {
     public interface IAgent
     {
-        public FractionType? Fraction { get; }
+        public IFractionController Fraction { get; }
 
-        public void ChangeFraction(FractionType? fraction);
+        public void ChangeFraction(IFractionController fraction);
 
         public void SetVelocity(float velocity);
     }
