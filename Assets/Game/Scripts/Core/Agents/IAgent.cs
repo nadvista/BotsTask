@@ -10,5 +10,6 @@ namespace Game.Core.Agents
         public void ChangeFraction(IFractionController fraction);
 
         public void SetVelocity(float velocity);
+        public void SetDrawPathEnabled(bool drawPath);
     }
 }

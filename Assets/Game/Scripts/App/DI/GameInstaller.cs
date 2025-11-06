@@ -19,6 +19,9 @@ namespace Game.App.DI
         private AgentsVelocityController agentsVelocityController;
 
         [SerializeField]
+        private AgentsDrawPathController agentsDrawPathController;
+
+        [SerializeField]
         private ResourcesSpawner resourcesSpawner;
 
         [SerializeField]
@@ -31,6 +34,7 @@ namespace Game.App.DI
         {
             Container.Bind<IAgentsAmountController>().To<AgentsSpawner>().FromInstance(agentsSpawner).AsSingle();
             Container.Bind<IAgentVelocityController>().To<AgentsVelocityController>().FromInstance(agentsVelocityController).AsSingle();
+            Container.Bind<IAgentPathDrawController>().To<AgentsDrawPathController>().FromInstance(agentsDrawPathController).AsSingle();
 
             Container.BindInterfacesAndSelfTo<ResourcesSpawner>().FromInstance(resourcesSpawner).AsSingle();
 

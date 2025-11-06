@@ -16,11 +16,13 @@ namespace Game.App.Spawn
         public IGlobalResourcesManager GlobalResourcesManager { get; private set; }
 
         public NavMeshAgent Navigation { get; private set; }
+        public bool DrawPath { get; private set; }
 
         private AgentAi _ai;
 
         public event Action<Collision> OnCollide;
         public event Action<Collider> OnTrigger;
+        public event Action<bool> OnDrawPathStateChanged;
 
         [Inject]
         private void Construct(IGlobalResourcesManager globalResourcesManager)
@@ -33,17 +35,14 @@ namespace Game.App.Spawn
             Navigation = GetComponent<NavMeshAgent>();
             _ai = new AgentAi(this);
         }
-
         private void Start()
         {
             _ai.Start();
         }
-
         private void OnCollisionEnter(Collision collision)
         {
             OnCollide?.Invoke(collision);
         }
-
         private void OnTriggerEnter(Collider other)
         {
             OnTrigger?.Invoke(other);
@@ -66,6 +65,11 @@ namespace Game.App.Spawn
         public void SetVelocity(float velocity)
         {
             Navigation.speed = velocity;
+        }
+        public void SetDrawPathEnabled(bool drawPath)
+        {
+            DrawPath = drawPath;
+            OnDrawPathStateChanged?.Invoke(drawPath);
         }
     }
 }

@@ -2121,6 +2121,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   agentsSpawner: {fileID: 658303321}
   agentsVelocityController: {fileID: 190884035}
+  agentsDrawPathController: {fileID: 899946532}
   resourcesSpawner: {fileID: 2020579383}
   redFraction: {fileID: 1655766793}
   blueFraction: {fileID: 839856984}
@@ -2220,6 +2221,50 @@ MonoBehaviour:
   <FractionType>k__BackingField: 1
   fractionBase: {fileID: 8458415074438071662}
   fractionMaterial: {fileID: 2100000, guid: 1816d43bf9543304a8fc4ca47c7756bf, type: 2}
+--- !u!1 &899946531
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 899946533}
+  - component: {fileID: 899946532}
+  m_Layer: 0
+  m_Name: AgentsDrawPath
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &899946532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899946531}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d13288727598f1f4ab96a8a99727daef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &899946533
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899946531}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 917633966}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &909283389
 GameObject:
   m_ObjectHideFlags: 0
@@ -2478,6 +2523,7 @@ Transform:
   - {fileID: 190884034}
   - {fileID: 658303320}
   - {fileID: 2020579382}
+  - {fileID: 899946533}
   m_Father: {fileID: 1816891808}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1050873237
@@ -4831,6 +4877,7 @@ GameObject:
   - component: {fileID: 2077674026}
   - component: {fileID: 2077674025}
   - component: {fileID: 2077674024}
+  - component: {fileID: 2077674027}
   m_Layer: 0
   m_Name: PathDrawCheckbox
   m_TagString: Untagged
@@ -4922,6 +4969,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2077674021}
   m_CullTransparentMesh: 1
+--- !u!114 &2077674027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2077674021}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cccc534578d6cc54c8e210f010a5cac7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  toggle: {fileID: 274754963}
 --- !u!1 &2090748072
 GameObject:
   m_ObjectHideFlags: 0
