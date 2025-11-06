@@ -18,17 +18,18 @@ namespace Game.App.Agents
 
         public int ActiveAgentsCount { get; private set; }
 
+        public IEnumerable<IAgent> ActiveAgents => _activeAgents;
+
         public event Action<IAgent> OnActivateAgent;
         public event Action<IAgent> OnDeactivateAgent;
 
         private ObjectsPool<Agent> _pool;
-        private Queue<Agent> _activeAgents;
+        private Queue<Agent> _activeAgents = new Queue<Agent>();
         private CancellationTokenSource _ctSource;
 
         private void Awake()
         {
             _pool = new ObjectsPool<Agent>(this, 0);
-            _activeAgents = new Queue<Agent>();
         }
 
         private void Start()
@@ -38,7 +39,7 @@ namespace Game.App.Agents
 
         public void SetTotalCount(int newCount)
         {
-            TotalAgentsCount = Math.Clamp(newCount, 2, 10);
+            TotalAgentsCount = Math.Max(newCount, 2);
             UpdateAgents();
         }
 

@@ -8,5 +8,7 @@ namespace Game.Core.Agents
         public FractionType? Fraction { get; }
 
         public void ChangeFraction(FractionType? fraction);
+
+        public void SetVelocity(float velocity);
     }
 }
