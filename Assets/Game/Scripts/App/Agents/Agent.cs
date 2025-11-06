@@ -28,7 +28,6 @@ namespace Game.App.Spawn
         {
             gameObject.SetActive(false);
         }
-
         public void OnPoolTake()
         {
             gameObject.SetActive(true);

@@ -1,4 +1,5 @@
 ﻿using Game.App.Agents;
+using Game.App.Fraction;
 using Game.App.Resources;
 using Game.App.Spawn;
 using Game.Core.Agents;
@@ -20,6 +21,12 @@ namespace Game.App.DI
         [SerializeField]
         private ResourcesSpawner resourcesSpawner;
 
+        [SerializeField]
+        private FractionController redFraction;
+
+        [SerializeField]
+        private FractionController blueFraction;
+
         public override void InstallBindings()
         {
             Container.Bind<IAgentsAmountController>().To<AgentsSpawner>().FromInstance(agentsSpawner).AsSingle();
@@ -28,6 +35,11 @@ namespace Game.App.DI
 
             Container.Bind<IResourcesBase>().WithId(FractionType.Red).To<ResourceBase>().FromNew().AsCached();
             Container.Bind<IResourcesBase>().WithId(FractionType.Blue).To<ResourceBase>().FromNew().AsCached();
+
+            Container.Bind<IFractionController>().WithId(FractionType.Red).To<FractionController>().FromInstance(redFraction).AsCached();
+            Container.Bind<IFractionController>().WithId(FractionType.Blue).To<FractionController>().FromInstance(blueFraction).AsCached();
+
+            Container.BindInterfacesAndSelfTo<AgentToFractionBinder>().FromNew().AsSingle();
         }
     }
 }
